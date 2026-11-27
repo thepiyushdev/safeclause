@@ -96,7 +96,7 @@
 
     {#if linked.length}
       <section class="gsec">
-        <h2>More on bonds, notice periods and exits</h2>
+        <h2>{guide.linksTitle || "More guides on this topic"}</h2>
         <ul class="gl">
           {#each linked as r (r.slug)}
             <li><a class="gcard" href={r.slug} on:click={(e) => link(e, r.slug)}><b>{r.h1}</b><span class="d">{r.description}</span></a></li>

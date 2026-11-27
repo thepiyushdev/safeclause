@@ -156,7 +156,7 @@ function guideShell(g) {
   h += '<h2 style="font-size:22px;margin:28px 0 6px">Frequently asked questions</h2>';
   g.faqs.forEach(function (f) { h += '<h3 style="font-size:17px;margin:16px 0 4px">' + esc(f.q) + "</h3>" + para(f.a); });
   if (g.links) {
-    h += '<h2 style="font-size:22px;margin:28px 0 6px">More on bonds, notice periods and exits</h2><ul style="padding-left:20px">';
+    h += '<h2 style="font-size:22px;margin:28px 0 6px">' + esc(g.linksTitle || "More guides on this topic") + '</h2><ul style="padding-left:20px">';
     g.links.forEach(function (sl) {
       const lg = GUIDES.find(function (x) { return x.slug === sl; });
       if (lg) h += '<li style="margin:6px 0"><a href="' + lg.slug + '" style="color:#4f46e5">' + esc(lg.h1) + "</a></li>";
