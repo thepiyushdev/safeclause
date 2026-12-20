@@ -77,6 +77,7 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = paths.filter(function (p) { return ROUTE_META[p].index; }).map(function (p) {
   return "  <url><loc>" + SITE + (p === "/" ? "/" : p) + "</loc><lastmod>" + today + "</lastmod><changefreq>weekly</changefreq><priority>" + ROUTE_META[p].priority + "</priority></url>";
 });
+if (!urls.some(u => u.includes("/founder"))) urls.push(`  <url><loc>${SITE}/founder</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`);
 fs.writeFileSync(path.join(dist, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join("\n") + "\n</urlset>\n", "utf8");
 fs.writeFileSync(path.join(dist, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /account\n\nSitemap: " + SITE + "/sitemap.xml\n", "utf8");
 
